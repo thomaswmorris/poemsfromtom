@@ -154,7 +154,7 @@ class Catalog():
 
             if manage_attrition:
                 if entry.author not in treated_authors:
-                    self.df.loc[author_mask, "likelihood"] *= 1 - author_stats.loc[entry.author, "attrition"]
+                    self.df.loc[author_mask, "likelihood"] *= (1 - author_stats.loc[entry.author, "attrition"])
                     treated_authors.append(entry.author)
 
         if verbose:
