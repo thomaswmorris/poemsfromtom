@@ -1,7 +1,12 @@
 name: Hourly test
+
 on:
-  schedule:
-    - cron: "55 0-9,11-23 * * *" # hourly, except at 12:00 UTC (07:00 EST)
+  workflow_dispatch:
+    inputs:
+      triggered_by:
+        description: 'Source of trigger'
+        required: false
+        default: 'gcp-cloud-scheduler'
 
 jobs:
   send-test:
