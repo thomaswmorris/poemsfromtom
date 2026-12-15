@@ -4,12 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       triggered_by:
-        description: 'Source of trigger'
+        description: Source of trigger
         required: false
-        default: 'gcp-cloud-scheduler'
+        default: gcp-cloud-scheduler
 
 jobs:
-  send-test:
+  send-test-poem:
     name: Send a test poem every hour
     runs-on: ubuntu-slim
 

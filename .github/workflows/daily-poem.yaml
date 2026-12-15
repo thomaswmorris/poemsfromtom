@@ -1,11 +1,15 @@
 name: Poem of the day
+
 on:
-  schedule:
-    - cron: "45 6 * * *"
   workflow_dispatch:
+    inputs:
+      triggered_by:
+        description: Source of trigger
+        required: false
+        default: gcp-cloud-scheduler
 
 jobs:
-  run_tests:
+  send-poem:
     name: Send the poem of the day
     runs-on: ubuntu-slim
 
